@@ -14,7 +14,7 @@ and not Windows. But I really do my best to support Windows.
 - Receive APRS Messages via Radio through FlexPacket.
 - Receive APRS Messages via IGate
 - Support for Local (Offline) OSM Tiles
-- Receive ADS-B Messages via [dump1090](https://github.com/antirez/dump1090)
+- Receive ADS-B and AIS Messages directly via SDR
 - Track all APRS objects
 - Filter to show only a specific kind of PoI.
 - Window of the last seen APRS objects.
