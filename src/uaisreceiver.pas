@@ -160,9 +160,11 @@ begin
   CRC := AISCRC16(FrameBytes);
   if CRC <> $F0B8 then Exit;
   SetLength(PayloadBits, (ByteCount - 2) * 8);
+  { HDLC octets were filled LSB-first by BitsToByteLSB.  Undo exactly that
+    packing; AIS fields are MSB-first in the returned bit array. }
   for I := 0 to ByteCount - 3 do
     for J := 0 to 7 do
-      PayloadBits[I * 8 + J] := (FrameBytes[I] shr (7 - J)) and 1;
+      PayloadBits[I * 8 + J] := (FrameBytes[I] shr J) and 1;
   Result := True;
 end;
 

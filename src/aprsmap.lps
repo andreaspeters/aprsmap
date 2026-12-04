@@ -20,8 +20,7 @@
         <ResourceBaseClass Value="Form"/>
         <IsVisibleTab Value="True"/>
         <EditorIndex Value="16"/>
-        <TopLine Value="1317"/>
-        <CursorPos X="34" Y="1329"/>
+        <CursorPos X="58" Y="15"/>
         <UsageCount Value="208"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
@@ -456,10 +455,6 @@
     <JumpHistory HistoryIndex="29">
       <Position>
         <Filename Value="umodeslist.pas"/>
-        <Caret Line="30" Column="15" TopLine="19"/>
-      </Position>
-      <Position>
-        <Filename Value="umodeslist.pas"/>
         <Caret Line="111" Column="23" TopLine="104"/>
       </Position>
       <Position>
@@ -573,6 +568,9 @@
       <Position>
         <Filename Value="umain.pas"/>
         <Caret Line="550" TopLine="542"/>
+      </Position>
+      <Position>
+        <Filename Value="uaisreceiver.pas"/>
       </Position>
     </JumpHistory>
     <RunParams>

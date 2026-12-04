@@ -12,7 +12,7 @@ uses
   Buttons, PairSplitter, ActnList, TAGraph, fpexprpars, base64,
   uinfo, mvMapProvider, umodes, UniqueInstance, ulastseen, urawmessage,
   TASeries, TATools, u_rs41sg, ugps, ulistmails, ueditor, mvGeoMath, Types,
-  umeshcore, LResources, umodeslist, uaislist, uaeromuxdb, uflexpacketchannel;
+  umeshcore, LResources, umodeslist, uaislist, uaeromuxdb;
 
 type
 

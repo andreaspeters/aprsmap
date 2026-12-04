@@ -131,8 +131,9 @@ begin
   Msg.Heading := HeadingRaw;
   Msg.Longitude := LonRaw / 600000.0;
   Msg.Latitude := LatRaw / 600000.0;
+  { AIS 'not available' is 91 deg latitude / 181 deg longitude. }
   Msg.HasPosition := (Abs(Msg.Latitude) <= 90) and (Abs(Msg.Longitude) <= 180) and
-    (LatRaw <> 91000000) and (LonRaw <> 181000000);
+    (LatRaw <> 54600000) and (LonRaw <> 108600000);
   Result := True;
 end;
 
@@ -146,14 +147,13 @@ begin
   for I := 1 to Length(Payload) do
   begin
     C := Payload[I];
-    if (C < '0') or (C > 'w') then
-    begin
-      FillChar(Msg, SizeOf(Msg), 0);
-      Exit(False);
-    end;
-    if C <= 'W' then V := Ord(C) - Ord('0')
-    else V := Ord(C) - 56;
-    if (V < 0) or (V > 63) then
+    { AIS armour: '0'..'W' = 0..39, '`'..'w' = 40..63.
+      'X'..'_' are not valid armour characters. }
+    if (C >= '0') and (C <= 'W') then
+      V := Ord(C) - Ord('0')
+    else if (C >= '`') and (C <= 'w') then
+      V := Ord(C) - 56
+    else
     begin
       FillChar(Msg, SizeOf(Msg), 0);
       Exit(False);
