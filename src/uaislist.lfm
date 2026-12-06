@@ -1,11 +1,13 @@
-object FAISList: TAISListForm
+object AISListForm: TAISListForm
   Left = 280
   Height = 520
   Top = 200
   Width = 1120
-  BorderIcons = [biSystemMenu, biMinimize, biMaximize]
   Caption = 'AIS Ship Tracking'
+  ClientHeight = 520
+  ClientWidth = 1120
   Position = poScreenCenter
+  LCLVersion = '4.5.0.0'
   OnShow = FormShow
   object HeaderPanel: TPanel
     Left = 0
@@ -14,12 +16,14 @@ object FAISList: TAISListForm
     Width = 1120
     Align = alTop
     BevelOuter = bvNone
+    ClientHeight = 46
+    ClientWidth = 1120
     TabOrder = 0
     object TitleLabel: TLabel
       Left = 12
-      Height = 22
+      Height = 21
       Top = 12
-      Width = 280
+      Width = 141
       Caption = 'AIS vessel tracking'
       Font.Style = [fsBold]
       ParentFont = False
@@ -28,10 +32,10 @@ object FAISList: TAISListForm
       AnchorSideTop.Control = TitleLabel
       AnchorSideRight.Control = HeaderPanel
       AnchorSideRight.Side = asrBottom
-      Left = 1000
-      Height = 17
-      Top = 14
-      Width = 108
+      Left = 1057
+      Height = 21
+      Top = 12
+      Width = 63
       Alignment = taRightJustify
       Anchors = [akTop, akRight]
       Caption = '0 vessels'
@@ -39,49 +43,36 @@ object FAISList: TAISListForm
   end
   object BottomPanel: TPanel
     Left = 0
-    Height = 42
-    Top = 452
+    Height = 0
+    Top = 495
     Width = 1120
     Align = alBottom
     BevelOuter = bvNone
     TabOrder = 1
-    object CloseButton: TButton
-      AnchorSideTop.Control = BottomPanel
-      AnchorSideRight.Control = BottomPanel
-      AnchorSideRight.Side = asrBottom
-      Left = 1028
-      Height = 30
-      Top = 6
-      Width = 80
-      Anchors = [akTop, akRight]
-      Caption = 'Close'
-      OnClick = CloseButtonClick
-      TabOrder = 0
-    end
   end
   object StatusBar: TStatusBar
     Left = 0
-    Height = 22
-    Top = 494
+    Height = 25
+    Top = 495
     Width = 1120
-    Align = alBottom
-    SimplePanel = True
+    Panels = <>
   end
   object Grid: TStringGrid
+    AnchorSideBottom.Control = StatusBar
     Left = 0
+    Height = 449
     Top = 46
     Width = 1120
-    Height = 406
     Align = alClient
+    Anchors = [akTop, akLeft, akRight]
     ColCount = 8
     FixedCols = 0
-    RowCount = 1
     Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goColSizing, goRowSelect, goThumbTracking]
+    RowCount = 1
     TabOrder = 2
     TitleFont.Style = [fsBold]
   end
   object RefreshTimer: TTimer
-    Interval = 1000
     OnTimer = RefreshTimerTimer
     Left = 960
     Top = 10

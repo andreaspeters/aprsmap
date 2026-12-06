@@ -10,7 +10,6 @@ uses
 type
   TAISListForm = class(TForm)
     BottomPanel: TPanel;
-    CloseButton: TButton;
     EntryCountLabel: TLabel;
     Grid: TStringGrid;
     HeaderPanel: TPanel;

@@ -51,7 +51,7 @@ type
 implementation
 
 uses
-  uaprs;
+  uaprs, umain;
 
 const
   MaxModeSHistoryPoints = 500;
@@ -339,6 +339,17 @@ begin
   if (AltitudeChanged or VelocityChanged or CourseChanged or PositionChanged or IdentityChanged) and
      (ModeSUpdateQueue.IndexOf(Key) < 0) then
     ModeSUpdateQueue.Add(Key);
+  {$IFDEF UNIX}
+  if Assigned(FMain) and FMain.DebugModeS then
+  begin
+    WriteLn(Format('[MODE-S] %s flight=%s type=%d alt_ft=%d vel_kt=%d track=%d lat=%.5f lon=%.5f pos=%s',
+      [Key, Decoded.Flight, Decoded.MessageType, Decoded.AltitudeFeet,
+       Decoded.Velocity, Decoded.Track, APRSMessageObject^.Latitude,
+       APRSMessageObject^.Longitude,
+       BoolToStr(APRSMessageObject^.ModeSPositionValid, True)]));
+    Flush(Output);
+  end;
+  {$ENDIF}
   finally
     UnlockData;
   end;
@@ -400,6 +411,17 @@ begin
   if (PositionChanged or SpeedChanged or CourseChanged or NameChanged) and
      (AISUpdateQueue.IndexOf(Key) < 0) then
     AISUpdateQueue.Add(Key);
+  {$IFDEF UNIX}
+  if Assigned(FMain) and FMain.DebugAIS then
+  begin
+    WriteLn(Format('[AIS] mmsi=%s name=%s lat=%.5f lon=%.5f sog_kn=%.1f cog=%.1f hdg=%d type=%d pos=%s',
+      [Key, APRSMessageObject^.FromCall, APRSMessageObject^.Latitude,
+       APRSMessageObject^.Longitude, Decoded.SOG, Decoded.COG,
+       Decoded.Heading, Decoded.MessageType,
+       BoolToStr(Decoded.HasPosition, True)]));
+    Flush(Output);
+  end;
+  {$ENDIF}
   finally
     UnlockData;
   end;

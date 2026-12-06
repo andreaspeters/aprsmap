@@ -242,6 +242,8 @@ type
     MyPosition: TGPSObj;
     MyPositionGPS: TGPSPoint;
     Debug: Boolean;
+    DebugAIS: Boolean;
+    DebugModeS: Boolean;
     IGate: TIGateThread;
     ModeS: TModeSThread;
     MeshCore: TMeshCoreClient;
@@ -295,15 +297,38 @@ end;
 
 procedure TFMain.FMainInit(Sender: TObject);
 var Providers: TStringList;
-    i, CountProvider: Byte;
+    i: Integer;
+    CountProvider: Byte;
     MeshCoreBitmap: TBitmap;
+    Option: String;
 begin
   Debug := False;
+  DebugAIS := False;
+  DebugModeS := False;
   isClosing := False;
 
-  if ParamCount > 0 then
-    if ParamStr(1) = '-d' then
+  for i := 1 to ParamCount do
+  begin
+    Option := ParamStr(i);
+    if (Option = '-d') or (Option = '--debug') or (Option = '--debug-all') then
+    begin
       Debug := True;
+      DebugAIS := True;
+      DebugModeS := True;
+    end
+    else if Option = '--debug-ais' then
+      DebugAIS := True
+    else if Option = '--debug-modes' then
+      DebugModeS := True;
+  end;
+  {$IFDEF UNIX}
+  if DebugAIS or DebugModeS then
+  begin
+    WriteLn(Format('[DEBUG] AIS=%s ModeS=%s',
+      [BoolToStr(DebugAIS, True), BoolToStr(DebugModeS, True)]));
+    Flush(Output);
+  end;
+  {$ENDIF}
 
   FormatSettings.DecimalSeparator := '.';
   ModeSCount := 0; // counter for Aircraft objects

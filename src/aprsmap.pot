@@ -1,6 +1,19 @@
 msgid ""
 msgstr "Content-Type: text/plain; charset=UTF-8"
 
+#: taislistform.caption
+msgctxt "taislistform.caption"
+msgid "AIS Ship Tracking"
+msgstr ""
+
+#: taislistform.entrycountlabel.caption
+msgid "0 vessels"
+msgstr ""
+
+#: taislistform.titlelabel.caption
+msgid "AIS vessel tracking"
+msgstr ""
+
 #: tfgps.caption
 msgid "APRSMap - GPS Settings"
 msgstr ""
@@ -337,6 +350,7 @@ msgid "ModeS Aircraft Tracking"
 msgstr ""
 
 #: tfmain.menuitem13.caption
+msgctxt "tfmain.menuitem13.caption"
 msgid "AIS Ship Tracking"
 msgstr ""
 
